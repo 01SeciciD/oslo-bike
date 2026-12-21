@@ -1,5 +1,10 @@
+.venv/
+data/
+__pycache__/
+.ipynb_checkpoints/
+*.json.key
+.env
 transform/target/
 transform/logs/
 transform/dbt_packages/
-
 transform/.user.yml
