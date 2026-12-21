@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_stations
+    description: "One row per station with its most recent name and coordinates. Built from both start and end stations."
+    columns:
+      - name: station_id
+        data_tests: [unique, not_null]
+
+  - name: fct_station_hourly_flow
+    description: "Departures, arrivals and net flow per station, date and hour (Oslo time)."
+    columns:
+      - name: net_flow
+        data_tests: [not_null]
+
+  - name: mart_station_flow
+    description: "Average per-day flow per station, month, weekday and hour. Feeds the dashboard."
+    columns:
+      - name: station_name
+        data_tests: [not_null]
+      - name: day_of_week
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7]
+                quote: false

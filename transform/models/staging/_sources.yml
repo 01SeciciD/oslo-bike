@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: trips
+        identifier: "trips_*"   # wildcard: all month tables

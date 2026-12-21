@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: "One row per cleaned trip. Timestamps in Oslo local time."
+    columns:
+      - name: started_at_local
+        data_tests: [not_null]
+      - name: ended_at_local
+        data_tests: [not_null]
+      - name: start_station_id
+        data_tests: [not_null]
+      - name: end_station_id
+        data_tests: [not_null]
