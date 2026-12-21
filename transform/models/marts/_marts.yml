@@ -24,3 +24,26 @@ models:
               arguments:
                 values: [1, 2, 3, 4, 5, 6, 7]
                 quote: false
+        
+  - name: mart_morning_rush
+    description: "Weekday morning rush (07-09) net flow per weekday, per station and month. Feeds the dashboard map, top-10 and seasonal chart."
+    columns:
+      - name: station_name
+        data_tests: [not_null]
+      - name: lat_lon
+        data_tests: [not_null]
+      - name: net_flow_per_weekday_morning
+        data_tests: [not_null]
+
+  - name: mart_station_hourly_profile
+    description: "Average per-day flow per station, month, day type and hour (0-23, zero-filled). Feeds the station deep-dive page."
+    columns:
+      - name: station_name
+        data_tests: [not_null]
+      - name: hour
+        data_tests: [not_null]
+      - name: day_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Weekday', 'Weekend']
