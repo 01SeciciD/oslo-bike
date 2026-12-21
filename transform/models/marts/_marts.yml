@@ -47,3 +47,14 @@ models:
           - accepted_values:
               arguments:
                 values: ['Weekday', 'Weekend']
+  
+  - name: mart_season_station_role
+    description: "One row per station and season year (May-Oct). Morning-rush role for the map."
+    columns:
+      - name: station_name
+        data_tests: [not_null]
+      - name: station_role
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Loses bikes', 'Balanced', 'Gains bikes'] 
