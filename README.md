@@ -41,9 +41,9 @@ June 2025: 16.7. June 2026: 17.1. August: 18.6 vs 19.0. Demand that predictable 
 
 ## The dashboard
 
-! + [Hourly profile for one station](docs/Deep-dive)
-! + [Seasonal pattern](docs/Seasonal.png)
-! + [overview ](docs/Overview.png)
+! [Hourly profile for one station](docs/Deep-dive)
+! [Seasonal pattern](docs/Seasonal.png)
+! [overview ](docs/Overview.png)
 ---
 
 ## How it works
