@@ -1,0 +1,41 @@
+name: Monthly pipeline
+
+on:
+  schedule:
+    - cron: "0 6 5 * *"   # 06:00 UTC on the 5th of every month (Bysykkel publishes last month's file in the first days)
+  workflow_dispatch:       # adds a "Run workflow" button, so you can also start it by hand
+
+jobs:
+  load-and-transform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      GCP_PROJECT: ${{ secrets.GCP_PROJECT }}
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"   # same as your laptop
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+        # writes the key to a temporary file on the server and sets
+        # GOOGLE_APPLICATION_CREDENTIALS, exactly like setx did on your laptop
+
+      - name: Load raw data into BigQuery
+        run: python src/load_bigquery.py
+
+      - name: Build and test dbt models
+        working-directory: transform
+        run: dbt build

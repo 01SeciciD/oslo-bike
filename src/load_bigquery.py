@@ -51,7 +51,14 @@ def main(start: str, end: str) -> None:
 
 
 if __name__ == "__main__":
-    # Usage: python src/load_bigquery.py 2025-12 2026-11
-    start = sys.argv[1] if len(sys.argv) > 1 else "2025-12"
-    end = sys.argv[2] if len(sys.argv) > 2 else "2026-11"
+    def last_complete_month() -> str:
+        return str(pd.Period(pd.Timestamp.today(), freq="M") - 1)
+
+
+if __name__ == "__main__":
+    # Usage:
+    #   python src/load_bigquery.py                  -> 2025-06 up to last month (what the scheduled job runs)
+    #   python src/load_bigquery.py 2026-01 2026-03  -> a specific range
+    start = sys.argv[1] if len(sys.argv) > 1 else "2025-06"
+    end = sys.argv[2] if len(sys.argv) > 2 else last_complete_month()
     main(start, end)
