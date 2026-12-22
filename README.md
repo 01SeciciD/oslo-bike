@@ -1,7 +1,6 @@
 
 # Where do Oslo's city bikes run out?
 
-** Live dashboard:** 
 https://datastudio.google.com/s/qAyBMlz9-mw
 
 ---
@@ -35,7 +34,7 @@ June 2025: 16.7. June 2026: 17.1. August: 18.6 vs 19.0. Demand that predictable 
 
 ## So what should the operator do?
 
-- **Restock residential stations before 07:00 on weekdays.** Fagerheimgata needs about 16 bikes in place before the rush, and the other stations in the top 10 need between X and Y. *(fill in from your table)*
+- **Restock residential stations before 07:00 on weekdays.** Fagerheimgata needs about 16 bikes in place before the rush, and the other stations in the top 10 need between X and Y.
 - **Clear central stations during the rush.** Bankplassen and the stations near it are the natural place to pick those bikes up again. One van route covers both jobs.
 - **Plan van capacity by season, not by day.** Full capacity from May to October, about half in July, and very little from December to February.
 
@@ -55,7 +54,7 @@ Oslo City Bike open data (monthly CSV files)
 Python loader ──► BigQuery, raw layer (one table per month, loaded as-is)
         │
         ▼
-dbt ──► cleaned trips ──► hourly flow per station ──► dashboard tables   (N automated tests)
+dbt ──► cleaned trips ──► hourly flow per station ──► dashboard tables 
         │
         ▼
 Looker Studio dashboard
@@ -69,7 +68,7 @@ All of it runs on the 5th of every month via GitHub Actions.
 
 ## The data, and what was wrong with it
 
-The source is [Oslo City Bike's open trip data](https://oslobysykkel.no/en/apne-data/historisk): one row per trip, with start and end station, time and duration. Data: Oslo Bysykkel, used under LICENCE-NAME (see their open data page). This project covers **June 2025 to November 2026** (18 months, X trips, 277 stations). *(fill in the trip count)*
+The source is [Oslo City Bike's open trip data](https://oslobysykkel.no/en/apne-data/historisk): one row per trip, with start and end station, time and duration. Data: Oslo Bysykkel, used under LICENCE-NAME (see their open data page). This project covers **June 2025 to November 2026**
 
 Real data is never clean. Things I had to deal with:
 - **The timestamps are in UTC, not Oslo time.** Without converting them, the morning rush showed up at 06:00 instead of 08:00, and every recommendation would have been an hour or two off.
