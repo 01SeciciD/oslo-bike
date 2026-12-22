@@ -68,7 +68,7 @@ All of it runs on the 5th of every month via GitHub Actions.
 
 ## The data, and what was wrong with it
 
-The source is [Oslo City Bike's open trip data](https://oslobysykkel.no/en/apne-data/historisk): one row per trip, with start and end station, time and duration. Data: Oslo Bysykkel, used under LICENCE-NAME (see their open data page). This project covers **June 2025 to November 2026**
+The source is [Oslo City Bike's open trip data](https://oslobysykkel.no/en/apne-data/historisk): one row per trip, with start and end station, time and duration. Data: Oslo Bysykkel. This project covers **June 2025 to November 2026**
 
 Real data is never clean. Things I had to deal with:
 - **The timestamps are in UTC, not Oslo time.** Without converting them, the morning rush showed up at 06:00 instead of 08:00, and every recommendation would have been an hour or two off.
